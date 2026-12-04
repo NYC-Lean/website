@@ -63,7 +63,20 @@ window.NYC_LEAN_EVENTS = [
 
   { date: "2027-01-10", time: "", location: "Location TBD", description: "Details to be announced." },
 
-  { date: "2026-12-13", time: "3:00–6:00 PM", rsvpUrl: "https://luma.com/9r0ui1p9", location: "NYU Warren Weaver Hall, Room 1302", locationUrl: "https://www.google.com/maps/search/?api=1&query=Warren+Weaver+Hall%2C+251+Mercer+St%2C+New+York%2C+NY+10012", description: "Open session to work on Lean and meet other people in the community. Bring a laptop." },
+  { date: "2026-12-13", time: "3:00–6:00 PM", rsvpUrl: "https://luma.com/9r0ui1p9", location: "NYU Warren Weaver Hall, Room 1302", locationUrl: "https://www.google.com/maps/search/?api=1&query=Warren+Weaver+Hall%2C+251+Mercer+St%2C+New+York%2C+NY+10012",
+    talk: {
+      title: "Faster by Construction: Automated Implementation and Discovery of ZK Protocols in Lean",
+      speakers: [
+        { name: "Kristoffer Josefsson" },
+        { name: "Martin Allen", url: "https://martyall.github.io" }
+      ],
+      abstract: "Formalizing top-level theorems in Lean enables automated discovery of provably correct zero-knowledge implementations that beat paper reference code on performance. It also turns formalization into a research engine—allowing us to swap cryptographic assumptions in place, generalize protocols, and uncover new cryptographic capabilities at speed."
+    },
+    schedule: [
+      { time: "3:00–3:30 PM", label: "Introductions" },
+      { time: "3:30–4:30 PM", label: "Talk" },
+      { time: "4:30–6:00 PM", label: "Social" }
+    ] },
 
   { date: "2026-12-06", time: "3:00–6:00 PM", rsvpUrl: "https://luma.com/9byfbuov", location: "NYU Warren Weaver Hall, Room 1302", locationUrl: "https://www.google.com/maps/search/?api=1&query=Warren+Weaver+Hall%2C+251+Mercer+St%2C+New+York%2C+NY+10012",
     talk: {
