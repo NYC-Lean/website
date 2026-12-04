@@ -62,7 +62,7 @@ window.NYC_LEAN_EVENTS = [
       title: "Autoformalization: A Tutorial for Everyone",
       speaker: "Marcus Min",
       speakerUrl: "https://marcusm117.github.io/",
-      abstract: "Marcus will give a comprehensive tutorial on autoformalization, covering its history, methods, and current status, as well as recent progress and future directions."
+      abstract: "I will give a comprehensive tutorial on autoformalization, covering its history, methods, and current status, as well as some of our recent progress and future directions."
     },
     schedule: [
       { time: "3:00–3:30 PM", label: "Introductions" },
