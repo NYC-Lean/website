@@ -44,7 +44,15 @@ window.NYC_LEAN_EVENTS = [
   /* ---- upcoming ---- (add the next meetup here) */
   { date: "2027-01-31", time: "", location: "Location TBD", description: "Details to be announced." },
 
-  { date: "2027-01-24", time: "", location: "Location TBD", description: "Details to be announced." },
+  { date: "2027-01-24", time: "", location: "Location TBD",
+    talk: {
+      title: "Title to be announced",
+      speakers: [
+        { name: "Tomas Ortega" },
+        { name: "Simon Park", url: "https://parksimon0808.github.io/" }
+      ],
+      abstract: "Abstract and schedule will be announced closer to the event."
+    } },
 
   { date: "2027-01-17", time: "", location: "Location TBD",
     talk: {
