@@ -42,6 +42,14 @@
 window.NYC_LEAN_EVENTS = [
 
   /* ---- upcoming ---- (add the next meetup here) */
+  { date: "2027-02-28", time: "", location: "Location TBD", description: "Details to be announced." },
+
+  { date: "2027-02-21", time: "", location: "Location TBD", description: "Details to be announced." },
+
+  { date: "2027-02-14", time: "", location: "Location TBD", description: "Details to be announced." },
+
+  { date: "2027-02-07", time: "", location: "Location TBD", description: "Details to be announced." },
+
   { date: "2027-01-31", time: "", location: "Location TBD", description: "Details to be announced." },
 
   { date: "2027-01-24", time: "", location: "Location TBD",
