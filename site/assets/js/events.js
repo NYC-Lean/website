@@ -88,10 +88,10 @@ window.NYC_LEAN_EVENTS = [
 
   { date: "2026-12-06", time: "3:00–6:00 PM", rsvpUrl: "https://luma.com/9byfbuov", location: "NYU Warren Weaver Hall, Room 1302", locationUrl: "https://www.google.com/maps/search/?api=1&query=Warren+Weaver+Hall%2C+251+Mercer+St%2C+New+York%2C+NY+10012",
     talk: {
-      title: "Autoformalization: A Tutorial for Everyone",
-      speaker: "Marcus Min",
-      speakerUrl: "https://marcusm117.github.io/",
-      abstract: "I will give a comprehensive tutorial on autoformalization, covering its history, methods, and current status, as well as some of our recent progress and future directions."
+      title: "How to Formalize All of Mathematics",
+      speaker: "Justin Asher",
+      speakerUrl: "https://justinasher.me",
+      abstract: "The mathematical literature contains more than 50 million pages, and formalizing it would take billions of lines of Lean. AI agents now enable large-scale formalizations, such as Fermat's Last Theorem and the Riemann hypothesis. The first formalization of Fermat's Last Theorem took 13 million lines, and a second, two months later, took under 2 million. In this talk, I will go over the bottlenecks and future of large-scale formalization."
     },
     schedule: [
       { time: "3:00–3:30 PM", label: "Introductions" },
