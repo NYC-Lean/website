@@ -66,8 +66,12 @@ window.NYC_LEAN_EVENTS = [
     talk: {
       title: "Title to be announced",
       speaker: "Yaroslav Kharkov",
-      abstract: "Abstract and schedule will be announced closer to the event."
-    } },
+      abstract: "Abstract will be announced closer to the event."
+    },
+    schedule: [
+      { time: "3:00–3:30 PM", label: "Introductions" },
+      { time: "3:30–4:00 PM", label: "Yaroslav Kharkov" }
+    ] },
 
   { date: "2027-01-10", time: "", location: "Location TBD", description: "Details to be announced." },
 
