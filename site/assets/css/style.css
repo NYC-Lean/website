@@ -540,7 +540,7 @@ main:has(> .band:last-child) + .site-footer { margin-top: 0; border-top-color: t
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 2.4rem;
+    gap: clamp(1.4rem, 5vh, 2.4rem);   /* tighter on short phones so all six links clear the header */
     margin: 0;
     padding: 2rem;
     background: var(--paper);
