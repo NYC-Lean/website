@@ -24,7 +24,7 @@
        locationUrl: "...",
        talk: {
          title: "...",        // talk title
-         titleUrl: "...",     // optional; links the talk title (e.g. a blog post)
+         titleUrl: "...",     // optional; links the talk title (e.g. slides or a recording)
          speaker: "...",      // presenter's name
          speakerUrl: "...",   // optional; links the speaker's name
          // or, for several presenters: speakers: [ { name: "...", url: "..." }, ... ]
@@ -157,7 +157,6 @@ window.NYC_LEAN_EVENTS = [
     talks: [
       {
         title: "Formal Learning Theory in Lean 4",
-        titleUrl: "/blog/formal-learning-theory",
         speaker: "Dhruv Gupta",
         speakerUrl: "https://zetesislabs.com/dhruv.html",
         abstract: "My work in learning theory sits at the intersection of combinatorics, measure theory, and complexity theory. I study when and how a learner can identify a function from labeled samples. Beyond machine learning, I am interested in foundational questions of broad mathematical interest: some questions of learnability are independent of ZFC, while notions of complexity and measurability connect the subject to model theory, computational geometry, and Banach space geometry, making it a natural target for Mathlib. In this talk, I will derive and formalize Pajor's inequality over infinite sets, discuss its origins in Banach space geometry, examine what formalization adds beyond the proof itself, and close with open directions for formal learning theory in Lean 4."
@@ -222,7 +221,6 @@ window.NYC_LEAN_EVENTS = [
   { date: "2026-09-06", time: "2:00–4:00 PM", location: "The Pearl House", locationUrl: "https://www.google.com/maps/search/?api=1&query=The+Pearl+House%2C+160+Water+St%2C+New+York%2C+NY",
     talk: {
       title: "Composing CRDTs Convergent by Construction",
-      titleUrl: "/blog/composing-crdts",
       speaker: "Alexander Städing",
       speakerUrl: "https://github.com/alexstaeding",
       abstract: "Conflict-Free Replicated Data Types (CRDTs) let replicas in distributed systems converge without central coordination, but real applications need to compose CRDTs, and classical CRDT theory does not guarantee that a composition will still converge. This talk presents a framework for building operation-based CRDTs from five combinators while preserving convergence by construction.",
@@ -237,7 +235,6 @@ window.NYC_LEAN_EVENTS = [
   { date: "2026-08-30", time: "2:00 PM", location: "Tower 49", locationUrl: "https://www.google.com/maps/search/?api=1&query=Tower+49%2C+12+E+49th+St%2C+New+York%2C+NY",
     talk: {
       title: "Formalizing Gromov's theorem on groups of polynomial growth in Lean",
-      titleUrl: "/blog/formalizing-gromovs-theorem",
       speaker: "Aaron Hill",
       speakerUrl: "https://github.com/Aaron1011",
       abstract: "This talk will present a Lean formalization of the forward direction of Gromov's polynomial growth theorem: every finitely generated group of polynomial growth is virtually nilpotent."
@@ -253,7 +250,6 @@ window.NYC_LEAN_EVENTS = [
   { date: "2026-08-02", time: "2:00 PM", location: "Tower 49", locationUrl: "https://www.google.com/maps/search/?api=1&query=Tower+49%2C+12+E+49th+St%2C+New+York%2C+NY",
     talk: {
       title: "From Proof to Practice: Extracting Verified Programs to Modern C++",
-      titleUrl: "/blog/crane",
       speaker: "Joomy Korkut",
       speakerUrl: "https://joomy.korkutblech.com/",
       abstract: "Proof assistants are increasingly good environments for developing correct-by-construction programs, but deployment raises a different question: how should verified code leave the prover and enter real systems? This talk presents Crane, an extraction system from the Rocq Prover to modern C++ designed to make verified developments credible candidates for large-scale C++ integration.",
@@ -273,7 +269,6 @@ window.NYC_LEAN_EVENTS = [
   { date: "2026-08-16", time: "2:00 PM", location: "Tower 49", locationUrl: "https://www.google.com/maps/search/?api=1&query=Tower+49%2C+12+E+49th+St%2C+New+York%2C+NY",
     talk: {
       title: "Prismriver: Formalization of Music Theory and Algorithmic Composition in Lean 4",
-      titleUrl: "/blog/prismriver",
       speaker: "Claire Wang",
       speakerUrl: "https://clairewang.net/",
       abstract: "Music theory obeys a rich set of mathematical rules and symmetries. These symmetries follow mathematical structure which can be verified and expressed in the precise language of a proof assistant. By formalizing music theory in Lean 4, we open the door to verifiable algorithmic composition and accompaniment generation. We also enable monadic analysis of structures in music. Joint work with Leni Aniva."
@@ -287,7 +282,6 @@ window.NYC_LEAN_EVENTS = [
   { date: "2026-06-28", time: "2:00 PM", location: "Nomadworks Times Square", locationUrl: "https://www.google.com/maps/search/?api=1&query=Nomadworks%2C+240+W+40th+St%2C+New+York%2C+NY+10018", rsvpUrl: "https://www.tagvenue.com/rsvp/e8012ff3-5ebf-40a8-8440-e03696561d46",
     talk: {
       title: "Numina Fuse",
-      titleUrl: "/blog/numina-fuse",
       speaker: "Justin Asher",
       speakerUrl: "https://justinasher.me",
       abstract: "Numina Fuse is an autoformalization platform that enables users to interactively work with AI on their Lean projects. I will be going over the development and applications of Fuse."
@@ -306,7 +300,6 @@ window.NYC_LEAN_EVENTS = [
   { date: "2026-06-07", time: "2:00 PM", location: "Tower 49", locationUrl: "https://www.google.com/maps/search/?api=1&query=Tower+49%2C+12+E+49th+St%2C+New+York%2C+NY",
     talk: {
       title: "Formalizing the Gelfand-Naimark-Segal Construction in Lean",
-      titleUrl: "/blog/formalizing-the-gns-construction",
       speaker: "Gregory Wickham",
       speakerUrl: "http://gregorywickham.com/",
       abstract: "The GNS construction builds a Hilbert space and a *-homomorphism from a C*-algebra into the bounded operators on that space, an essential step in the proof of the Gelfand-Naimark theorem. The formalization has been merged into Mathlib."
