@@ -73,7 +73,16 @@ window.NYC_LEAN_EVENTS = [
       { time: "3:30–4:00 PM", label: "Yaroslav Kharkov" }
     ] },
 
-  { date: "2027-01-10", time: "", location: "Location TBD", description: "Details to be announced." },
+  { date: "2027-01-10", time: "", location: "Location TBD",
+    talk: {
+      title: "Title to be announced",
+      speaker: "Bill Peterson",
+      abstract: "Abstract will be announced closer to the event."
+    },
+    schedule: [
+      { time: "3:00–3:30 PM", label: "Introductions" },
+      { time: "3:30–4:30 PM", label: "Bill Peterson" }
+    ] },
 
   { date: "2026-12-13", time: "3:00–6:00 PM", rsvpUrl: "https://luma.com/9r0ui1p9", location: "NYU Warren Weaver Hall, Room 1302", locationUrl: "https://www.google.com/maps/search/?api=1&query=Warren+Weaver+Hall%2C+251+Mercer+St%2C+New+York%2C+NY+10012",
     talk: {
