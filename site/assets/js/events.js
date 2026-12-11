@@ -62,7 +62,7 @@ window.NYC_LEAN_EVENTS = [
       abstract: "Abstract and schedule will be announced closer to the event."
     } },
 
-  { date: "2027-01-17", time: "", location: "Location TBD",
+  { date: "2027-01-16", time: "3:00–6:00 PM", location: "NYU Warren Weaver Hall, Room 109", locationUrl: "https://www.google.com/maps/search/?api=1&query=Warren+Weaver+Hall%2C+251+Mercer+St%2C+New+York%2C+NY+10012",
     talk: {
       title: "Title to be announced",
       speaker: "Yaroslav Kharkov",
@@ -73,7 +73,7 @@ window.NYC_LEAN_EVENTS = [
       { time: "3:30–4:00 PM", label: "Yaroslav Kharkov" }
     ] },
 
-  { date: "2027-01-10", time: "", location: "Location TBD",
+  { date: "2027-01-10", time: "3:00–6:00 PM", location: "NYU Warren Weaver Hall, Room 109", locationUrl: "https://www.google.com/maps/search/?api=1&query=Warren+Weaver+Hall%2C+251+Mercer+St%2C+New+York%2C+NY+10012",
     talk: {
       title: "Title to be announced",
       speaker: "Bill Peterson",
@@ -85,7 +85,7 @@ window.NYC_LEAN_EVENTS = [
       { time: "4:30–6:00 PM", label: "Social" }
     ] },
 
-  { date: "2026-12-13", time: "3:00–6:00 PM", rsvpUrl: "https://luma.com/9r0ui1p9", location: "NYU Warren Weaver Hall, Room 1302", locationUrl: "https://www.google.com/maps/search/?api=1&query=Warren+Weaver+Hall%2C+251+Mercer+St%2C+New+York%2C+NY+10012",
+  { date: "2026-12-13", time: "3:00–6:00 PM", rsvpUrl: "https://luma.com/9r0ui1p9", location: "NYU Warren Weaver Hall, Room 109", locationUrl: "https://www.google.com/maps/search/?api=1&query=Warren+Weaver+Hall%2C+251+Mercer+St%2C+New+York%2C+NY+10012",
     talk: {
       title: "Faster by Construction: Automated Implementation and Discovery of ZK Protocols in Lean",
       speakers: [
