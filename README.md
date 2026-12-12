@@ -76,12 +76,16 @@ the event heading.
 
 ### Chat
 
-The community chat is a self-hosted Zulip server at
-[chat.lean.nyc](https://chat.lean.nyc). [`lean.nyc/chat`](https://lean.nyc/chat)
-forwards visitors to the chat's reusable invite link, so anyone can sign up. To
-replace the link (for example, after revoking it in Zulip's organization settings
-under *Invitations*), update the join URL in [`site/chat.html`](site/chat.html).
-Every other page links to `/chat`, so no other file needs to change.
+The community chat is the NYC Lean Slack at
+[nyc-lean.slack.com](https://nyc-lean.slack.com). [`lean.nyc/chat`](https://lean.nyc/chat)
+forwards visitors to the workspace's shared invite link, which is set never to
+expire, so anyone can join. To replace the link (for example, after deactivating
+it under *Invite people → Invite link → Edit settings* in Slack), update the join
+URL in [`site/chat.html`](site/chat.html). Every other page links to `/chat`, so
+no other file needs to change.
+
+The old Zulip server at [chat.lean.nyc](https://chat.lean.nyc) closes on
+January 31, 2027; until then its front page announces the move to Slack.
 
 ### Community (members list)
 
