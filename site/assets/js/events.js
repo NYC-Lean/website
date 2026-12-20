@@ -42,38 +42,46 @@
 window.NYC_LEAN_EVENTS = [
 
   /* ---- upcoming ---- (add the next meetup here) */
-  { date: "2027-02-28", time: "", location: "Location TBD", description: "Details to be announced." },
+  { date: "2027-02-28", time: "", rsvpUrl: "https://luma.com/nt6ns1uk", location: "Location TBD", description: "Details to be announced." },
 
-  { date: "2027-02-21", time: "", location: "Location TBD", description: "Details to be announced." },
+  { date: "2027-02-21", time: "", rsvpUrl: "https://luma.com/g6k30u2r", location: "Location TBD", description: "Details to be announced." },
 
-  { date: "2027-02-14", time: "", location: "Location TBD", description: "Details to be announced." },
+  { date: "2027-02-14", time: "", rsvpUrl: "https://luma.com/rln9g30s", location: "Location TBD", description: "Details to be announced." },
 
-  { date: "2027-02-07", time: "", location: "Location TBD", description: "Details to be announced." },
+  { date: "2027-02-07", time: "", rsvpUrl: "https://luma.com/vz3xykp2", location: "Location TBD", description: "Details to be announced." },
 
-  { date: "2027-01-31", time: "", location: "Location TBD", description: "Details to be announced." },
+  { date: "2027-01-31", time: "", rsvpUrl: "https://luma.com/30ydwp22", location: "Location TBD", description: "Details to be announced." },
 
-  { date: "2027-01-24", time: "", location: "Location TBD",
+  { date: "2027-01-24", time: "", rsvpUrl: "https://luma.com/rwwmbc96", location: "Location TBD",
     talk: {
-      title: "Title to be announced",
+      title: "Goedel-Prover-v3: A Frontier Lean Agent for Research-level Mathematics on a Single GPU",
       speakers: [
         { name: "Tomas Ortega" },
         { name: "Simon Park", url: "https://parksimon0808.github.io/" }
       ],
-      abstract: "Abstract and schedule will be announced closer to the event."
+      abstract: "We will present our work on Goedel-Prover-V3, an open-source 27B model that achieves a new state-of-the-art* in formal theorem proving at < 100B scale and approaches research-level math. The model can be run locally on a single GPU for proof development.\n\nOur model saturates PutnamBench and FATE-H (undergrad- and junior grad-level problems) and sets a new state-of-the-art result on FATE-X (PhD qualifying exam-level problems) among all open-weights models. On ArXivLean June 2026 (research-level theorems), it writes a correct formal proof to 17 out of 46 research-level theorems, matching frontier models at 2T scale, at a lower cost!\n\nWe will also present mini-Lean-agent, a minimal yet powerful agentic harness for formal proofs, that we used to train the model.\n\nWe will discuss what these results suggest about the future of strong automated Lean proving with comparatively small, locally runnable models.\n\n*as of Friday, Dec 4th, 2026."
     } },
 
-  { date: "2027-01-16", time: "3:00–6:00 PM", location: "NYU Warren Weaver Hall, Room 109", locationUrl: "https://www.google.com/maps/search/?api=1&query=Warren+Weaver+Hall%2C+251+Mercer+St%2C+New+York%2C+NY+10012",
-    talk: {
-      title: "Title to be announced",
-      speaker: "Yaroslav Kharkov",
-      abstract: "Abstract will be announced closer to the event."
-    },
+  { date: "2027-01-16", time: "3:00–6:00 PM", rsvpUrl: "https://luma.com/nm79v7dp", location: "NYU Warren Weaver Hall, Room 109", locationUrl: "https://www.google.com/maps/search/?api=1&query=Warren+Weaver+Hall%2C+251+Mercer+St%2C+New+York%2C+NY+10012",
+    talks: [
+      {
+        title: "Title to be announced",
+        speaker: "Yaroslav Kharkov",
+        abstract: "Abstract will be announced closer to the event."
+      },
+      {
+        title: "The Ballad of an Unfaithful Description of Computation in Mathlib",
+        speaker: "Elan Roth",
+        abstract: "During an independent study at the University of Pennsylvania, my collaborator and I submitted a PR to Mathlib formalizing computability theoretic reductions. After the PR was successfully merged, we realized our mistake, and its fix lay buried behind thousands of open Mathlib PRs. This talk will highlight the precariousness of truth as demonstrated by this misformalization."
+      }
+    ],
     schedule: [
       { time: "3:00–3:30 PM", label: "Introductions" },
-      { time: "3:30–4:00 PM", label: "Yaroslav Kharkov" }
+      { time: "3:30–4:00 PM", label: "Yaroslav Kharkov" },
+      { time: "4:10–4:40 PM", label: "Elan Roth: The Ballad of an Unfaithful Description of Computation in Mathlib" }
     ] },
 
-  { date: "2027-01-10", time: "3:00–6:00 PM", location: "NYU Warren Weaver Hall, Room 109", locationUrl: "https://www.google.com/maps/search/?api=1&query=Warren+Weaver+Hall%2C+251+Mercer+St%2C+New+York%2C+NY+10012",
+  { date: "2027-01-10", time: "3:00–6:00 PM", rsvpUrl: "https://luma.com/fovqluv9", location: "NYU Warren Weaver Hall, Room 109", locationUrl: "https://www.google.com/maps/search/?api=1&query=Warren+Weaver+Hall%2C+251+Mercer+St%2C+New+York%2C+NY+10012",
     talk: {
       title: "Title to be announced",
       speaker: "Bill Peterson",
