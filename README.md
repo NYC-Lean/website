@@ -25,7 +25,7 @@ workflow.
     ├── index.html                 home page
     ├── about.html                 served at /about (nonprofit details)
     ├── calendar.html              served at /calendar
-    ├── members.html               served at /members
+    ├── members.html               served at /members (forwards to the organizers on /about)
     ├── chat.html                  served at /chat (forwards to the chat invite link)
     ├── 404.html
     ├── CNAME                      custom domain (do not delete)
@@ -41,14 +41,14 @@ workflow.
 ## Local development
 
 Run the dev server, which mimics GitHub Pages clean URLs so that `/calendar`
-and `/members` resolve exactly as they do in production:
+and `/about` resolve exactly as they do in production:
 
 ```bash
 python3 scripts/serve.py        # http://localhost:8000
 ```
 
 A plain `python3 -m http.server --directory site` also works, but it will 404
-on the extensionless `/calendar` and `/members` paths.
+on the extensionless `/calendar` and `/about` paths.
 
 ## Editing content
 
@@ -87,11 +87,10 @@ no other file needs to change.
 The old Zulip server at [chat.lean.nyc](https://chat.lean.nyc) closes on
 January 31, 2027; until then its front page announces the move to Slack.
 
-### Community (members list)
+### Organizers
 
-Edit [`site/members.html`](site/members.html). Copy a `.member` block, set the
-name, optional role, and a link to a personal site (show the domain without the
-`https://` prefix as the link text).
+The organizers are listed under *Organizers* in [`site/about.html`](site/about.html),
+with one `.member` block per person. The old community page at `/members` forwards there.
 
 ## Deployment
 
@@ -102,8 +101,8 @@ is enforced.
 
 ## Contributing
 
-Pull requests are welcome. To add yourself to the members list or add a meetup,
-edit the relevant file described above and open a PR.
+Pull requests are welcome. To add a meetup, edit the file described
+above and open a PR.
 
 ## License
 
