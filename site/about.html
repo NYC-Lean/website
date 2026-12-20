@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/tokens.css?v=20260928-21" />
-  <link rel="stylesheet" href="assets/css/style.css?v=20261208-1" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261220-1" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -45,7 +45,6 @@
         <a class="nav-home" href="/">Home</a>
         <a href="/about">About</a>
         <a href="/calendar">Calendar</a>
-        <a href="/members">Community</a>
         <a href="/chat" target="_blank" rel="noopener">Chat</a>
         <a href="https://www.youtube.com/@nyc-lean" target="_blank" rel="noopener">YouTube</a>
       </nav>
@@ -69,17 +68,52 @@
       <article class="prose">
         <h2 class="group-head" data-anim>Mission.</h2>
         <p data-anim>
-          NYC Lean brings people together to learn and use Lean 4, a programming language and
-          proof assistant for writing verified software and checking mathematical proofs. We
-          host free public talks, workshops, and working sessions in New York City where
-          mathematicians, computer scientists, and students learn about Lean and its
-          applications.
+          NYC Lean brings people together to learn and use formal methods: writing software that
+          is proven correct and checking mathematical proofs by computer. Our focus is Lean 4, a
+          programming language and proof assistant. We host free public talks, workshops, and
+          working sessions in New York City where mathematicians, computer scientists, and
+          students learn about Lean and its applications.
         </p>
         <p data-anim>
           Our goals are to help newcomers learn Lean 4, to build a community among people who use
           Lean in New York City, to facilitate the exchange of ideas, and to make our talks and
           materials freely available to the public.
         </p>
+
+        <h2 class="group-head" id="organizers" data-anim>Organizers.</h2>
+        <p data-anim>
+          Have a question, or want to give a talk? Email
+          <a href="mailto:justin@lean.nyc">justin@lean.nyc</a> or say hello in the
+          <a href="/chat" target="_blank" rel="noopener">NYC Lean chat</a>.
+        </p>
+        <!-- EDIT ME: one .member block per organizer -->
+        <div class="members" data-anim>
+          <div class="member">
+            <div class="member-main">
+              <span class="member-name"><a href="https://justinasher.me" target="_blank" rel="noopener">Justin Asher</a></span>
+              <span class="member-role">Lead</span>
+            </div>
+            <a class="member-link" href="https://justinasher.me" target="_blank" rel="noopener">justinasher.me ↗︎</a>
+          </div>
+          <div class="member">
+            <div class="member-main">
+              <span class="member-name"><a href="https://kirancodes.me" target="_blank" rel="noopener">Kiran Gopinathan</a></span>
+            </div>
+            <a class="member-link" href="https://kirancodes.me" target="_blank" rel="noopener">kirancodes.me ↗︎</a>
+          </div>
+          <div class="member">
+            <div class="member-main">
+              <span class="member-name"><a href="https://jackmccarthy.org" target="_blank" rel="noopener">Jack McCarthy</a></span>
+            </div>
+            <a class="member-link" href="https://jackmccarthy.org" target="_blank" rel="noopener">jackmccarthy.org ↗︎</a>
+          </div>
+          <div class="member">
+            <div class="member-main">
+              <span class="member-name"><a href="https://www.linkedin.com/in/carl-zhou/" target="_blank" rel="noopener">Carl Zhou</a></span>
+            </div>
+            <a class="member-link" href="https://www.linkedin.com/in/carl-zhou/" target="_blank" rel="noopener">linkedin.com/in/carl-zhou ↗︎</a>
+          </div>
+        </div>
 
         <h2 class="group-head" data-anim>History.</h2>
         <p data-anim>
@@ -92,32 +126,22 @@
 
         <h2 class="group-head" data-anim>Programs.</h2>
         <p data-anim>
-          <strong>Weekly meetups.</strong> We meet every Sunday afternoon, currently at
-          NYU's Warren Weaver Hall in Manhattan. Every event is free and open to the public.
-          The schedule is on the <a href="/calendar">calendar</a>.
+          <strong>Weekly meetups.</strong> We meet on Sunday afternoons at NYU's Warren Weaver
+          Hall in Manhattan. Meetups are free and open to the public. See the
+          <a href="/calendar">calendar</a> for the schedule and to register.
         </p>
         <p data-anim>
           <strong>Public talks.</strong> Since June 2026 we have hosted researchers and engineers
-          speaking on applications of Lean 4 to computer science:
+          speaking on Lean 4 and its applications, including Leonardo de Moura, the creator of
+          Lean. Topics have ranged from verified differential privacy and zero-knowledge protocols
+          to Gromov's theorem and the
+          <a href="https://www.anthropic.com/research/formalizing-fermats-last-theorem" target="_blank" rel="noopener">formalization of Fermat's Last Theorem</a>.
+          Every talk and its abstract is on the <a href="/calendar">calendar</a>.
         </p>
-        <ul class="topic-list" data-anim>
-          <li>Verified differential privacy <span class="topic-by">Markus de Medeiros</span></li>
-          <li>Extracting verified programs to C++ <span class="topic-by">Joomy Korkut</span></li>
-          <li>Convergent replicated data types <span class="topic-by">Alexander Städing</span></li>
-          <li>A computer algebra system that proves its answers <span class="topic-by">Jon Kleid</span></li>
-        </ul>
-        <p data-anim>We have also hosted talks on applications to mathematics:</p>
-        <ul class="topic-list" data-anim>
-          <li>The Gelfand–Naimark–Segal construction <span class="topic-by">Gregory Wickham</span></li>
-          <li>Gromov's theorem on groups of polynomial growth <span class="topic-by">Aaron Hill</span></li>
-          <li>The converse to the four-vertex theorem <span class="topic-by">Kristoffer Josefsson</span></li>
-          <li><a href="https://www.anthropic.com/research/formalizing-fermats-last-theorem" target="_blank" rel="noopener">Prove2Me, a collaborative platform for large-scale formalization</a> <span class="topic-by">Kunal Marwaha</span></li>
-        </ul>
         <p data-anim>
-          Going forward, we plan to organize hands-on beginner workshops that help newcomers
-          learn the Lean programming language and proof assistant. We are also seeking funding
-          to host larger events, such as workshops and conferences, that bring together
-          researchers and corporations working on formal mathematics and verified software.
+          <strong>What's next.</strong> We plan to run hands-on workshops for beginners, and we are
+          seeking funding for larger workshops and conferences on formal mathematics and verified
+          software.
         </p>
 
         <h2 class="group-head" data-anim>Get involved.</h2>
@@ -128,18 +152,13 @@
           To give a talk, email <a href="mailto:justin@lean.nyc">justin@lean.nyc</a>.
         </p>
 
-        <h2 class="group-head" data-anim>Leadership.</h2>
-        <p data-anim>
-          NYC Lean Group Inc. is governed by a board of directors:
-          Justin Asher (President), Kiran Gopinathan (Secretary), and Jack McCarthy (Treasurer). Carl
-          Zhou also helps organize the community.
-        </p>
-
         <h2 class="group-head" data-anim>Organization details.</h2>
         <dl class="facts org-facts" data-anim>
           <div class="fact"><dt>Legal name</dt><dd>NYC Lean Group Inc.</dd></div>
           <span class="rule"></span>
           <div class="fact"><dt>Tax status</dt><dd>501(c)(3) public charity</dd></div>
+          <span class="rule"></span>
+          <div class="fact"><dt>Board of directors</dt><dd>Justin Asher, Kiran Gopinathan, Jack McCarthy</dd></div>
           <span class="rule"></span>
           <div class="fact"><dt>EIN (Charity ID)</dt><dd>42-4688495</dd></div>
           <span class="rule"></span>
