@@ -369,6 +369,13 @@ main:has(> .band:last-child) + .site-footer { margin-top: 0; border-top-color: t
 }
 .page-sub a { color: var(--ink); border-bottom: var(--underline); }
 .page-sub a:hover { color: var(--accent); }
+/* short practical notes under a page title (calendar) */
+.page-notes { margin: 0; padding-left: 1.1rem; font-size: var(--fs-base); color: var(--text-body); }
+.page-notes li + li { margin-top: 0.25rem; }
+.page-notes li::marker { color: var(--accent); }
+.page-notes strong { font-weight: var(--fw-semibold); }
+.page-notes a { border-bottom: var(--underline); }
+.page-notes a:hover { color: var(--accent); }
 
 /* meetup funnel links on the home page */
 .meetup-links { display: flex; flex-wrap: wrap; gap: 1.4rem; margin-top: 1.6rem; }
@@ -413,6 +420,8 @@ main:has(> .band:last-child) + .site-footer { margin-top: 0; border-top-color: t
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   font-size: 0.9em; overflow-wrap: anywhere;
 }
+/* footnote asterisks: Newsreader's is so small it reads as an apostrophe */
+.fn-mark { font-family: var(--display); font-weight: var(--fw-semibold); line-height: 0; }
 /* placeholder titles read as placeholders */
 .tbd {
   font-family: var(--body); font-style: italic; font-weight: var(--fw-regular);
