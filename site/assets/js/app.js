@@ -55,7 +55,10 @@
   function abstractHTML(s) {
     return esc(s).replace(/`([^`]+)`/g, function (_, code) {
       return '<code>' + code.replace(/([._])/g, '$1<wbr>') + '</code>';
-    }).trim().replace(/\s*\n\s*\n\s*/g, '<br><br>');
+    }).trim()
+      // footnote marks: "claim* ..." and a paragraph opening "*note"
+      .replace(/(\w)\*(?=\s|$)|(^|\n\s*)\*(?=\w)/g, '$1$2<span class="fn-mark">*</span>')
+      .replace(/\s*\n\s*\n\s*/g, '<br><br>');
   }
   function linkedTitleHTML(title, url) {
     if (/^\s*tbd\s*$/i.test(title || "")) return '<span class="tbd">Title to be announced</span>';
