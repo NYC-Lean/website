@@ -21,6 +21,8 @@ workflow.
 ├── .gitignore
 ├── LICENSE
 ├── README.md
+├── materials/                     printable materials (not served)
+│   └── flyers/subway-flyer/       subway map flyer: PDF and build script
 └── site/                          everything served at lean.nyc
     ├── index.html                 home page
     ├── about.html                 served at /about (nonprofit details)
@@ -91,6 +93,19 @@ January 31, 2027; until then its front page announces the move to Slack.
 
 The organizers are listed under *Organizers* in [`site/about.html`](site/about.html),
 with one `.member` block per person. The old community page at `/members` forwards there.
+
+### Flyers
+
+Each flyer has its own folder in [`materials/flyers/`](materials/flyers) with the
+print-ready PDF and the code that makes it. The
+[subway flyer](materials/flyers/subway-flyer/subway-flyer.pdf) is 11 x 17 in and scales
+down to Letter. To change it, edit its
+[`build.py`](materials/flyers/subway-flyer/build.py) and rebuild (needs
+[uv](https://docs.astral.sh/uv/) and Google Chrome):
+
+```bash
+uv run materials/flyers/subway-flyer/build.py
+```
 
 ## Deployment
 
