@@ -1,7 +1,7 @@
 /* ============================================================
    NYC Lean: events rendering + page motion.
    - renders upcoming events from assets/events.js into the home
-     page (next 3) and the calendar page (all upcoming)
+     page (next 3, compact) and the calendar page (all upcoming)
    - draws the home masthead rule across on load (the site's only motion)
    Degrades gracefully: no JS or reduced-motion → rule shown in place.
    ============================================================ */
@@ -51,7 +51,7 @@
   }
   // abstracts: escape, then show `backticked` spans as inline code;
   // long identifiers may break after "." or "_". A blank line ("\n\n")
-  // starts a new paragraph; line breaks keep the home-page clamp working.
+  // starts a new paragraph.
   function abstractHTML(s) {
     return esc(s).replace(/`([^`]+)`/g, function (_, code) {
       return '<code>' + code.replace(/([._])/g, '$1<wbr>') + '</code>';
@@ -59,6 +59,14 @@
       // footnote marks: "claim* ..." and a paragraph opening "*note"
       .replace(/(\w)\*(?=\s|$)|(^|\n\s*)\*(?=\w)/g, '$1$2<span class="fn-mark">*</span>')
       .replace(/\s*\n\s*\n\s*/g, '<br><br>');
+  }
+  function isTBA(title) {
+    return /^\s*(tbd|title to be announced)\s*$/i.test(title || "");
+  }
+  function joinNames(names) {
+    return names.length > 2
+      ? names.slice(0, -1).join(', ') + ', and ' + names[names.length - 1]
+      : names.join(' and ');
   }
   function linkedTitleHTML(title, url) {
     if (/^\s*tbd\s*$/i.test(title || "")) return '<span class="tbd">Title to be announced</span>';
@@ -73,9 +81,7 @@
         ? '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.name) + '</a>'
         : esc(p.name);
     });
-    var speaker = names.length > 2
-      ? names.slice(0, -1).join(', ') + ', and ' + names[names.length - 1]
-      : names.join(' and ');
+    var speaker = joinNames(names);
     var abstractMore = t.abstractMore
       ? '<details class="talk-more"><summary>' +
           '<span class="talk-more-open">Show more</span>' +
@@ -95,7 +101,25 @@
       }).join('') +
     '</ol>';
   }
-  function rowHTML(e, isNext, compact) {
+  /* home page: date, title, and speaker; the entry links to its details on the calendar */
+  function talkLineHTML(t) {
+    var people = t.speakers || (t.speaker ? [{ name: t.speaker }] : []);
+    return '<div class="talk-line">' +
+      '<h3>' + (isTBA(t.title) ? linkedTitleHTML('TBD') : esc(t.title)) + '</h3>' +
+      (people.length ? '<span class="talk-speaker">' + joinNames(people.map(function (p) { return esc(p.name); })) + '</span>' : '') +
+    '</div>';
+  }
+  function compactRowHTML(e) {
+    var talks = e.talks && e.talks.length ? e.talks : e.talk ? [e.talk] : [];
+    return '<a class="row event event-compact" href="/calendar#' + esc(e.date) + '" data-anim>' +
+      '<div class="event-date"><span class="ev-dm">' + e._d.getDate() + ' ' + MO[e._d.getMonth()] + '</span>' +
+        '<span class="ev-y">' + e._d.getFullYear() + '</span></div>' +
+      '<div class="row-body">' + (talks.length
+        ? talks.map(talkLineHTML).join('')
+        : '<h3>' + (e.title ? esc(e.title) : 'Weekly meetup') + '</h3>') +
+      '</div></a>';
+  }
+  function rowHTML(e) {
     var d = e._d;
     var dnum = d ? d.getDate() : "";
     var mon = d ? MO[d.getMonth()] : "";
@@ -110,7 +134,7 @@
       .filter(Boolean).join(" · ");
     var talks = e.talks && e.talks.length ? e.talks : null;
     var title = talks
-      ? (compact ? talks.map(function (t) { return linkedTitleHTML(t.title, t.titleUrl); }).join(' &amp; ') : '')
+      ? ''
       : e.talk && e.talk.title
         ? linkedTitleHTML(e.talk.title, e.talk.titleUrl)
         : esc(e.title);
@@ -122,16 +146,16 @@
         }).join('') + '</div>'
       : e.talk ? talkHTML(e.talk)
       : (e.descriptionHtml || e.description) ? '<p>' + (e.descriptionHtml || esc(e.description)) + '</p>' : '';
-    return '<div class="row event" data-anim>' +
+    return '<div class="row event" id="' + esc(e.date) + '" data-anim>' +
       '<div class="event-date"><span class="ev-dm">' + dnum + ' ' + esc(mon) + '</span>' +
         (yr ? '<span class="ev-y">' + yr + '</span>' : '') +
-        (!compact && e.rsvpUrl ? '<a class="ev-rsvp" href="' + esc(e.rsvpUrl) + '" target="_blank" rel="noopener">Register</a>' : '') +
+        (e.rsvpUrl ? '<a class="ev-rsvp" href="' + esc(e.rsvpUrl) + '" target="_blank" rel="noopener">Register</a>' : '') +
       '</div>' +
       '<div class="row-body">' +
         '<span class="ev-meta">' + meta + '</span>' +
         (title ? '<h3>' + title + '</h3>' : '') +
-        (!compact ? body : '') +
-        (!compact ? scheduleHTML(e.schedule) : '') +
+        body +
+        scheduleHTML(e.schedule) +
       '</div></div>';
   }
   function joinRows(list) {
@@ -146,31 +170,6 @@
       var d = parseDate(el.getAttribute("data-talk-date"));
       if (!d) return;
       el.innerHTML = el.innerHTML.replace(/^(Upcoming|Past) talk/, d >= today ? "Upcoming talk" : "Past talk");
-    });
-  }
-
-  /* home page: long abstracts collapse behind a "Show more" toggle */
-  function clampAbstracts(container) {
-    container.querySelectorAll(".talk").forEach(function (talk) {
-      var abs = talk.querySelector(".talk-abstract");
-      if (!abs) return;
-      talk.classList.add("is-clamped");
-      var hasMore = talk.querySelector(".talk-more");
-      if (!hasMore && abs.scrollHeight <= abs.clientHeight + 1) {
-        talk.classList.remove("is-clamped");   // short enough to show whole
-        return;
-      }
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "talk-toggle";
-      btn.textContent = "Show more";
-      btn.setAttribute("aria-expanded", "false");
-      btn.addEventListener("click", function () {
-        var open = !talk.classList.toggle("is-clamped");
-        btn.textContent = open ? "Show less" : "Show more";
-        btn.setAttribute("aria-expanded", String(open));
-      });
-      talk.appendChild(btn);
     });
   }
 
@@ -192,13 +191,12 @@
 
     if (home) {
       home.innerHTML = upcoming.length
-        ? joinRows(upcoming.slice(0, 3).map(function (e, i) { return rowHTML(e, i === 0, false); }))
+        ? joinRows(upcoming.slice(0, 3).map(compactRowHTML))
         : empty("No meetups on the calendar right now.");
-      clampAbstracts(home);
     }
     if (calUp) {
       calUp.innerHTML = upcoming.length
-        ? joinRows(upcoming.map(function (e, i) { return rowHTML(e, i === 0, false); }))
+        ? joinRows(upcoming.map(rowHTML))
         : empty("Nothing scheduled yet.");
     }
     if (calPast) {
@@ -218,7 +216,7 @@
       function showBatch() {
         var batch = past.slice(shown, shown + STEP);
         var leading = shown === 0 ? "" : '<span class="rule"></span>';
-        var markup = leading + joinRows(batch.map(function (e) { return rowHTML(e, false, false); }));
+        var markup = leading + joinRows(batch.map(rowHTML));
         shown += batch.length;
         if (moreBtn) moreBtn.insertAdjacentHTML("beforebegin", markup);
         else calPast.insertAdjacentHTML("beforeend", markup);

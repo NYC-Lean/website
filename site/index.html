@@ -17,9 +17,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="assets/css/tokens.css?v=20260928-21" />
+  <link rel="stylesheet" href="assets/css/tokens.css?v=20261228-1" />
 
-  <link rel="stylesheet" href="assets/css/style.css?v=20261224-2" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261228-8" />
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -80,11 +80,20 @@
       </div>
     </section>
 
-    <!-- UPCOMING (rendered from assets/js/events.js, next 3) -->
+    <!-- UPCOMING (rendered from assets/js/events.js: next 3, each linking to the calendar) -->
     <section id="upcoming" class="section">
-      <div class="sec-head"></div>
+      <h2 class="group-head" data-anim>Upcoming.</h2>
       <div class="ledger events" id="home-events"></div>
       <p class="cal-note" data-anim><a class="arrow" href="/calendar">See the full calendar ↗︎</a></p>
+    </section>
+
+    <!-- SPONSORS -->
+    <section id="sponsors" class="section">
+      <p class="sponsors-label" data-anim><span class="tag">With support from</span></p>
+      <div class="sponsors" data-anim>
+        <a href="https://www.renaissancephilanthropy.org/ai-for-math-fund" target="_blank" rel="noopener"><img class="sponsor-renphil" src="assets/img/renaissance-philanthropy.png" width="775" height="221" alt="Renaissance Philanthropy" /></a>
+        <a href="https://www.xtxmarkets.com/philanthropy/" target="_blank" rel="noopener"><img class="sponsor-xtx" src="assets/img/xtx-markets.svg" width="1663" height="838" alt="XTX Markets" /></a>
+      </div>
     </section>
 
     <!-- RESOURCES: full-width accent band (colors: --band-* in tokens.css) -->
@@ -119,6 +128,6 @@
 
   <script src="assets/js/events.js?v=20261224-1" defer></script>
   <script src="assets/vendor/gsap/gsap.min.js" defer></script>
-  <script src="assets/js/app.js?v=20261224-1" defer></script>
+  <script src="assets/js/app.js?v=20261228-3" defer></script>
 </body>
 </html>
