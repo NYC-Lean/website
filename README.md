@@ -73,7 +73,8 @@ single list. Each entry looks like:
 Add the next meetup at the top of the list. Order does not matter, since
 entries are sorted by date. Events with a future date appear under "Upcoming";
 once a date passes, they move to "Past" automatically. The home page shows the
-next three upcoming events. For talks, add a `talk` object; its `title` becomes
+next three upcoming events as talk titles and speakers; each links to its entry on
+the calendar page, which has the abstract, time, location, and registration link. For talks, add a `talk` object; its `title` becomes
 the event heading.
 
 ### Chat

@@ -166,6 +166,7 @@ a:hover { color: var(--accent); }
 /* home page: tighten the gaps between About, Upcoming, and Resources */
 #about { padding-bottom: var(--section-y-tight); }
 #upcoming { padding-top: var(--section-y-tight); padding-bottom: var(--section-y-tight); }
+#sponsors { padding-top: 0; padding-bottom: var(--section-y-tight); }
 /* full-width accent band behind "Get involved" */
 .band { background: var(--band-bg); color: var(--band-fg); margin-top: var(--section-y-tight); }
 .band .join-head,
@@ -206,7 +207,6 @@ main:has(> .band:last-child) + .site-footer { margin-top: 0; border-top-color: t
   padding-top: var(--sec-label-gap);
   margin-bottom: 2.6rem;
 }
-.sec-head:empty { padding-top: 0; }   /* rule alone, no label */
 .tag {
   font-family: var(--display);
   font-weight: var(--fw-bold);
@@ -312,6 +312,15 @@ main:has(> .band:last-child) + .site-footer { margin-top: 0; border-top-color: t
 .fact dt { font-family: var(--display); font-weight: var(--fw-bold); font-size: var(--fs-label); letter-spacing: var(--track-caps-lg); text-transform: uppercase; color: var(--ink-soft); margin: 0; }
 .fact dd { margin: 0; font-family: var(--display); font-weight: var(--fw-semibold); font-size: var(--fs-lead); text-align: right; }
 .facts .rule { width: 100%; flex: none; background: var(--rule-soft); }
+
+/* ---------- Sponsors (home page logos) ---------- */
+.sponsors-label { margin: 0 0 1.8rem; text-align: center; }
+.sponsors { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2rem clamp(2.5rem, 7vw, 5rem); }
+.sponsors a { display: block; transition: opacity .15s var(--ease); }
+.sponsors a:hover { opacity: 0.7; }
+.sponsors img { display: block; width: auto; }
+.sponsor-renphil { height: 68px; }
+.sponsor-xtx { height: 76px; }
 
 /* ---------- Join rows ---------- */
 .join-head { font-family: var(--display); font-weight: var(--fw-black); font-size: var(--fs-h2); letter-spacing: var(--track-display); margin: 0 0 1.2rem; line-height: 0.95; }
@@ -427,19 +436,6 @@ main:has(> .band:last-child) + .site-footer { margin-top: 0; border-top-color: t
   font-family: var(--body); font-style: italic; font-weight: var(--fw-regular);
   font-size: 0.8em; letter-spacing: 0; color: var(--ink-faint);
 }
-.talk.is-clamped .talk-abstract {
-  display: -webkit-box; -webkit-box-orient: vertical;
-  -webkit-line-clamp: var(--clamp-lines); line-clamp: var(--clamp-lines);
-  overflow: hidden;
-}
-.talk.is-clamped .talk-more { display: none; }
-.talk-toggle {
-  display: block; margin: 0.45rem 0 0; padding: 0;
-  border: 0; background: none; cursor: pointer;
-  font-family: var(--body); font-size: var(--fs-small); font-weight: var(--fw-semibold);
-  color: var(--accent);
-}
-.talk-toggle:hover { text-decoration: underline; }
 .talk-more { margin-top: 0.55rem; color: var(--text-body); max-width: var(--measure); }
 .talk-more summary {
   width: max-content; color: var(--accent); font-size: var(--fs-small); font-weight: var(--fw-semibold);
@@ -467,6 +463,13 @@ main:has(> .band:last-child) + .site-footer { margin-top: 0; border-top-color: t
   font-family: var(--display); font-weight: var(--fw-bold); color: var(--ink); white-space: nowrap;
 }
 .event-schedule span { color: var(--ink-soft); }
+/* home page: title and speaker only; the whole entry links to the calendar */
+.event-compact { padding: 1.3rem 0; color: inherit; }
+.event-compact .row-body h3 { font-size: var(--fs-xl); line-height: 1.15; max-width: none; margin: 0; transition: color .15s var(--ease); }
+.event-compact:hover .row-body h3,
+.event-compact:hover .tbd { color: var(--accent); }
+.event-compact .talk-speaker { display: block; margin-top: 0.3rem; color: var(--ink-soft); }
+.event-compact .talk-line + .talk-line { margin-top: 1.1rem; }
 /* Register link sits under the date */
 .event-date .ev-rsvp {
   display: inline-block; margin-top: 0.9rem;
