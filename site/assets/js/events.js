@@ -50,7 +50,17 @@ window.NYC_LEAN_EVENTS = [
 
   { date: "2027-02-07", time: "", rsvpUrl: "https://luma.com/vz3xykp2", location: "Location TBD", description: "Details to be announced." },
 
-  { date: "2027-01-31", time: "", rsvpUrl: "https://luma.com/30ydwp22", location: "Location TBD", description: "Details to be announced." },
+  { date: "2027-01-31", time: "3:00–6:00 PM", rsvpUrl: "https://luma.com/30ydwp22", location: "Location TBD",
+    talk: {
+      title: "Lean Systems and Cryptography with Uniqueness and Stack Allocations",
+      speaker: "Alex Newman",
+      abstract: "Both stack-allocated objects and uniqueness annotations are on the Lean FRO Year 4 compiler roadmap. Using AI I created a few tiny Lean unikernels to run on bare metal to test out Lean’s ability to be a systems language. They were small enough to be able to read most of the source code and merge small chunks of code at a time. At first the system was used mostly to run virtualized operating systems in the cloud, but quickly adapted to real hardware including a Pixel 9 Pro XL, a Pixel 10a, two Banana Pi R4 Wi-Fi 7 routers, and a Netgate 6100. Although written nearly completely in Lean, near-native performance and good cryptographic secret safety were achieved for research purposes. I show the importance of stack allocation/SROA, `@*` uniqueness contracts, and `@[secret]` values. Further research was started on constant-time security, but not completed in time for the abstract.",
+      abstractMore: "This talk is not a merge proposal—I’m actively rewriting it from scratch and there’s still plenty of yak to shave. However, perhaps the compiler writers tasked with adding these features to Lean can learn a bit from my experiment. Uniqueness provides substantial safety for software authors while ergonomically not being burdensome. Stack allocation and SROA drove the greatest measurable speedup. Not having to worry about tracking DMA buffer ownership by hand, or worrying a private key was copied before wiping is a killer feature."
+    },
+    schedule: [
+      { time: "3:00–3:30 PM", label: "Introductions" },
+      { time: "3:30–4:00 PM", label: "Alex Newman" }
+    ] },
 
   { date: "2027-01-24", time: "3:00–6:00 PM", rsvpUrl: "https://luma.com/rwwmbc96", location: "Location TBD",
     talk: {
